@@ -13,3 +13,5 @@
 -CORS-install cors in backend=>add middleware to with configurations:origin and credentials:true
 -whenever your making API call so pass axios=> {withCredentials:true}
 -create appStore and and userslice
+-you shuold not access other routes without login
+-if token is not present redirect user to login page

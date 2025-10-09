@@ -13,7 +13,7 @@ const Login = () => {
       try{
         const res=await axios.post(BASE_URL+"/login",{emailId,password},{withCredentials:true});
         dispatch(adduser(res.data));
-        navigate("/feed");
+         return navigate("/");
       }
       catch(err)
       {
