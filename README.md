@@ -15,3 +15,4 @@
 -create appStore and and userslice
 -you shuold not access other routes without login
 -if token is not present redirect user to login page
+-Logout

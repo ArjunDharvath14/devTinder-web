@@ -7,6 +7,7 @@ import { BASE_URL } from "../utils/constants";
 const Login = () => {
   const [emailId,setEmailId]=useState("ArjunNayak@gmail.com");
   const [password,setPassword]=useState("Arjun@123");
+  const [error,setError]=useState("");
   const navigate=useNavigate();
   const dispatch=useDispatch();
   const handleLogin=async()=>{
@@ -17,7 +18,7 @@ const Login = () => {
       }
       catch(err)
       {
-        console.log(err);
+        setError(err.response?.data);
       }
   }
 
@@ -53,6 +54,7 @@ const Login = () => {
         />
       </label>
     </div>
+    <p className="text-red-500">{error}</p>
     <div className="card-actions justify-center">
       <button className="btn btn-primary" onClick={handleLogin}>Login</button>
     </div>
