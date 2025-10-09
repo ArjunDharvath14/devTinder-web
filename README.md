@@ -16,3 +16,6 @@
 -you shuold not access other routes without login
 -if token is not present redirect user to login page
 -Logout
+-get the feed and add the feed into store
+-build the usercard inside feed page
+-profile
