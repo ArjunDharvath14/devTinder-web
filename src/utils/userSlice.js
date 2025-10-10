@@ -7,7 +7,7 @@ const userSlice=createSlice({
         adduser:(state,action)=>{
             return action.payload;
         },
-        removeUser:(state,action)=>{
+        removeUser:()=>{
             return null;
         },
     },

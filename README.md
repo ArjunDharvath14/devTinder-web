@@ -19,3 +19,5 @@
 -get the feed and add the feed into store
 -build the usercard inside feed page
 -profile
+-show Toast message on save of profile
+-see all my connections
