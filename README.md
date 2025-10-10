@@ -22,3 +22,4 @@
 -show Toast message on save of profile
 -see all my connections
 -page to see all my coonection requests
+-Feature accept/reject connection request
