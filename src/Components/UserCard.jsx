@@ -7,7 +7,7 @@ const UserCard = ({user}) => {
   const dispatch=useDispatch();
     const {_id,firstName,lastName,age,gender,about}=user;
     const handleFeed=async(status,userId)=>{
-      const res=await axios.post(BASE_URL+"/request/send/"+status+"/"+userId,{},{withCredentials:true});
+      await axios.post(BASE_URL+"/request/send/"+status+"/"+userId,{},{withCredentials:true});
       dispatch(removeUserFromFeed(userId));
     }
   return (
