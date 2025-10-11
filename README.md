@@ -23,3 +23,4 @@
 -see all my connections
 -page to see all my coonection requests
 -Feature accept/reject connection request
+-send/ignore the usecard from feed
