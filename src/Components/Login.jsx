@@ -1,9 +1,9 @@
 import { useState } from "react";
 import axios from "axios";
+import.meta.env.VITE_BASE_URL;
 import { useDispatch } from "react-redux";
 import { adduser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
-import { BASE_URL } from "../utils/constants";
 const Login = () => {
   const [firstName,setFirstName]=useState("");
   const [lastName,setLastName]=useState("");
@@ -15,7 +15,7 @@ const Login = () => {
   const dispatch=useDispatch();
   const handleLogin=async()=>{
       try{
-        const res=await axios.post(BASE_URL+"/login",{emailId,password},{withCredentials:true});
+        const res=await axios.post(import.meta.env.VITE_BASE_URL+"/login",{emailId,password},{withCredentials:true});
         dispatch(adduser(res.data));
          return navigate("/");
       }

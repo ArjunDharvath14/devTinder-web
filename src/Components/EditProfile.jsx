@@ -1,7 +1,6 @@
 import {useState } from "react";
 import UserCard from "./userCard";
 import axios from "axios";
-import { BASE_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { adduser } from "../utils/userSlice";
 
@@ -18,7 +17,7 @@ const EditProfile = ({user}) => {
     const dispatch=useDispatch();
     const saveprofile=async()=>{
          try{
-            const res=await axios.patch(BASE_URL+"/profile/edit",{firstName,lastName,photoUrl,age,gender,about},{withCredentials:true});
+            const res=await axios.patch(import.meta.env.VITE_BASE_URL+"/profile/edit",{firstName,lastName,photoUrl,age,gender,about},{withCredentials:true});
             dispatch(adduser(res?.data?.data));
             setShowToast(true);
             setTimeout(()=>{setShowToast(false)},3000);

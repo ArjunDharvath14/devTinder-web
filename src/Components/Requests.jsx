@@ -1,5 +1,4 @@
 import axios from "axios"
-import { BASE_URL } from "../utils/constants"
 import { useDispatch, useSelector } from "react-redux"
 import { addRequest, removeRequest } from "../utils/requestSlice";
 import { useEffect } from "react";
@@ -9,7 +8,7 @@ const Requests = () => {
     const requests=useSelector(store=>store.request);
     const reviewRequest=async(status,_id)=>{
         try{
-          await axios.post(BASE_URL+"/request/review/"+status+"/"+_id,{},{withCredentials:true});
+          await axios.post(import.meta.env.VITE_BASE_URL+"/request/review/"+status+"/"+_id,{},{withCredentials:true});
           dispatch(removeRequest(_id));
         }
         catch(err)
@@ -18,7 +17,7 @@ const Requests = () => {
         }
     }
     const fetchRequest=async()=>{
-        try{const res=await axios.get(BASE_URL+"/user/requests/received",{withCredentials:true});
+        try{const res=await axios.get(import.meta.env.VITE_BASE_URL+"/user/requests/received",{withCredentials:true});
         dispatch(addRequest(res?.data?.data));}
         catch(err)
         {

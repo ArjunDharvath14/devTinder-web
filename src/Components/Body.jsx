@@ -2,7 +2,6 @@ import { Outlet, useNavigate } from "react-router-dom";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import axios from "axios";
-import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { adduser } from "../utils/userSlice";
 import { useEffect } from "react";
@@ -15,7 +14,7 @@ const Body = () => {
   const fetchUser = async () => {
     if (userData) return;
     try {
-      const res = await axios.get(BASE_URL + "/profile/view", {
+      const res = await axios.get(import.meta.env.VITE_BASE_URL + "/profile/view", {
         withCredentials: true,
       });
       dispatch(adduser(res.data));
